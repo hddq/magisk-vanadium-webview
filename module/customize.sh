@@ -42,5 +42,12 @@ if [ -x "$(command -v chcon)" ]; then
     chcon u:object_r:system_file:s0 "$MODPATH/system/product/overlay/VanadiumWebViewProviderOverlay.apk" 2>/dev/null || true
 fi
 
+# Refresh APK timestamps and clear PackageManager cache so Android re-parses updated system APKs
+ui_print "- Clearing package cache..."
+touch "$MODPATH/system/app/webview/webview.apk" \
+      "$MODPATH/system/app/VanadiumConfig/VanadiumConfig.apk" \
+      "$MODPATH/system/product/overlay/VanadiumWebViewProviderOverlay.apk"
+rm -rf /data/system/package_cache/*
+
 ui_print "- Done! Reboot to apply."
 ui_print ""
