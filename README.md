@@ -15,7 +15,7 @@ A Magisk module that adds [Vanadium WebView](https://github.com/grapheneos/vanad
 
 - **Side-by-side provider** — keeps the existing Google WebView installed and adds Vanadium as a selectable provider
 - **Automatic updates** — Magisk Manager detects new versions via `updateJson`
-- **Zero-touch CI/CD** — GitHub Actions checks the Vanadium WebView APK on GrapheneOS's default branch every 24 hours
+- **Zero-touch CI/CD** — GitHub Actions checks GrapheneOS release branches for Vanadium WebView APK updates every 24 hours
 
 ## Installation
 
@@ -56,7 +56,7 @@ module/
 The GitHub Actions workflow (`.github/workflows/build.yml`):
 
 1. Runs on a 24-hour schedule (04:00 UTC daily) + manual dispatch
-2. Queries GitLab for the latest commit that changed either `prebuilt/arm64-multilib/VanadiumWebView.apk` or `prebuilt/VanadiumConfig.apk` on the repository's default branch (HEAD)
+2. Queries GitLab for GrapheneOS release branches (`<version>` / `<version>-qpr<n>`, falling back to the default branch) and selects the newest commit across them that changed either `prebuilt/arm64-multilib/VanadiumWebView.apk` or `prebuilt/VanadiumConfig.apk`
 3. Checks whether a GitHub Release already exists for that source commit; if it does, exits without downloading the APKs
 4. If the APK changed:
    - Downloads the arm64 multi-ABI APK from that exact commit, so it can be installed on arm64 ROMs that also support 32-bit apps
