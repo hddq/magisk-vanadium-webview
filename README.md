@@ -8,7 +8,7 @@ A Magisk module that adds [Vanadium WebView](https://github.com/grapheneos/vanad
 
 ## Requirements
 - arm64-v8a architecture
-- Magisk v20.4+
+- Magisk v20.4+ or KernelSU (KernelSU v2/v3+ requires a mounting metamodule such as [`meta-overlayfs`](https://github.com/KernelSU-Modules-Repo/meta-overlayfs))
 - Android 14 (API 34) or newer
 
 ## Features
@@ -22,9 +22,11 @@ A Magisk module that adds [Vanadium WebView](https://github.com/grapheneos/vanad
 ### From GitHub Releases (recommended)
 
 1. Download the latest `VanadiumSystemWebView-*.zip` from [Releases](../../releases)
-2. Open **Magisk Manager** → Modules → Install from storage
+2. Open **Magisk Manager** (or **KernelSU Manager**) → Modules → Install from storage
 3. Select the downloaded zip
 4. Reboot
+
+> **KernelSU note:** KernelSU v2/v3+ does not include built-in systemless mounting. You must first install a mounting metamodule such as [`meta-overlayfs`](https://github.com/KernelSU-Modules-Repo/meta-overlayfs), reboot, and then install (or reinstall) this module for it to take effect.
 
 ### Auto-updates
 
