@@ -10,6 +10,11 @@ ui_print "  Vanadium SystemWebView"
 ui_print "  Adding Vanadium as a WebView provider"
 ui_print "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━"
 
+# Require a mounting metamodule on KernelSU v2/v3+
+if [ "$KSU" = "true" ] && [ "${KSU_VER_CODE:-20000}" -ge 20000 ] && [ ! -d "/data/adb/metamodule" ]; then
+    abort "! ERROR: KernelSU requires a mounting metamodule (e.g. meta-overlayfs). Install one, reboot, then install this module again."
+fi
+
 # Extract module files
 ui_print "- Extracting module files..."
 unzip -o "$ZIPFILE" -x 'META-INF/*' -d "$MODPATH" >&2
